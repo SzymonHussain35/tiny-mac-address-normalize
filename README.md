@@ -38,3 +38,10 @@ The error class thrown for every rejected input. It extends `Error` and has `nam
 ## The awkward edge
 
 Bare hex is the ambiguous case. Twelve hex digits with no separator could be a MAC address, but it could also be a truncated hash or a device ID. This library treats any exactly-twelve-hex-digit string as a MAC address, and additionally accepts an explicit `0x` prefix. It does not guess at shorter or longer strings, and it does not accept `0x` followed by anything other than exactly twelve hex digits.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
